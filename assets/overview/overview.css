@@ -1,5 +1,5 @@
 /* Copyright (c) 2026 Imagery Business Systems, LLC. All rights reserved.
-   Layout and components for the Fleet Dispatcher overview. Colours come only from css/themes.css. */
+   Layout and components shared by the Imagery product pages (Fleet Dispatcher, Imagery Service Center). Colours come only from themes.css. */
 
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-padding-top: 80px; }
@@ -24,7 +24,13 @@ img { max-width: 100%; }
 
 /* Navigation */
 .site-nav { background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
-.site-nav .navbar-brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 600; }
+.site-nav .navbar-brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 600; margin-right: auto; }
+.home-link { border: 1px solid var(--ink); border-radius: 999px; padding: 6px 14px; font-size: 15px; font-weight: 600; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.home-link:hover { color: var(--brand); border-color: var(--brand); }
+.site-nav .wrap { max-width: 1480px; }
+@media (max-width: 1399.98px) { .home-link .wide { display: none; } }
+@media (min-width: 992px) and (max-width: 1399.98px) { .site-nav .nav-link { font-size: 15px; --bs-navbar-nav-link-padding-x: .38rem; } .site-nav .wrap { padding-inline: 16px; } }
+@media (max-width: 480px) { .home-link { padding: 5px 10px; font-size: 14px; } .site-nav .navbar-brand { font-size: 1rem; gap: 6px; margin-right: 0; } .site-nav .navbar-brand img { height: 30px; } .site-nav .navbar-toggler { padding-inline: .5rem; } }
 .site-nav .navbar-brand img { height: 36px; width: auto; }
 .site-nav .nav-link { color: var(--ink); font-weight: 500; }
 .site-nav .nav-link:hover { color: var(--brand); }
@@ -81,12 +87,37 @@ img { max-width: 100%; }
 }
 
 /* The wall display: the product's own HUD, edge to edge */
-.hud { background: var(--hud-bg); color: var(--hud-ink); }
-.hud p { color: var(--hud-muted); }
-.hud .stage.available { color: var(--hud-ok); background: var(--hud-ok-bg); border-color: var(--hud-ok); }
-.hud-shot { margin: clamp(24px, 3vw, 40px) 0 0; }
+.hud, .shot-band { background: var(--hud-bg); color: var(--hud-ink); }
+.hud p, .shot-band p { color: var(--hud-muted); }
+.hud .stage.available, .shot-band .stage.available { color: var(--hud-ok); background: var(--hud-ok-bg); border-color: var(--hud-ok); }
+.hud-shot, .shot-band figure { margin: clamp(24px, 3vw, 40px) 0 0; }
 .hud-shot img { display: block; width: 100%; height: clamp(300px, 33vw, 560px); object-fit: cover; object-position: left top; }
-.hud-shot figcaption { font-size: 13px; color: var(--hud-muted); padding-block: 12px 18px; }
+.hud-shot figcaption, .shot-band figcaption { font-size: 13px; color: var(--hud-muted); padding-block: 12px 18px; }
+
+/* Showcase: product screenshots, each framed as a window beside what it does for you; rows alternate sides */
+.showcase { display: grid; gap: clamp(40px, 6vw, 88px); margin-top: clamp(28px, 4vw, 52px); }
+.feature { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+.feature.flip { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.feature.flip .shot-frame { order: 2; }
+@media (max-width: 900px) { .feature, .feature.flip { grid-template-columns: minmax(0, 1fr); } .feature.flip .shot-frame { order: 0; } }
+.shot-frame { margin: 0; border-radius: 12px; overflow: hidden; background: var(--hud-panel); border: 1px solid var(--hud-line); box-shadow: var(--shadow); }
+.shot-frame .frame-bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; border-bottom: 1px solid var(--hud-line); font-size: 12px; color: var(--hud-muted); }
+.shot-frame .frame-bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--hud-line); display: block; }
+.shot-frame .frame-bar i:first-child { background: var(--accent); }
+.shot-frame .frame-bar span { margin-left: 8px; }
+.shot-frame a { display: block; }
+.shot-frame img { display: block; width: 100%; height: auto; }
+.shot-frame a:focus-visible img { outline: 3px solid var(--accent); outline-offset: -3px; }
+.feature-text .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--hud-accent); margin-bottom: 8px; }
+.feature-text h3 { font-size: clamp(24px, 2.6vw, 32px); line-height: 1.12; margin-bottom: 12px; color: var(--hud-ink); }
+.feature-text p { color: var(--hud-muted); margin-bottom: 14px; }
+.feature-text ul { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 10px; }
+.feature-text li { position: relative; padding-left: 26px; color: var(--hud-ink); font-size: 16px; line-height: 1.5; }
+.feature-text li::before { content: ""; position: absolute; left: 2px; top: .45em; width: 12px; height: 12px; border-radius: 3px; background: var(--hud-ok); }
+.feature-text .stage { margin-top: 2px; }
+.hud-intro { max-width: 760px; margin-top: 8px; }
+.hud-intro h3 .stage { vertical-align: 6px; margin-left: 6px; }
+.showcase-note { font-size: 13px; color: var(--hud-muted); margin: clamp(32px, 4vw, 48px) 0 0; padding-bottom: 8px; }
 
 /* Section links */
 .section-links { display: flex; gap: 8px; overflow-x: auto; padding-block: 12px; }
@@ -95,7 +126,7 @@ img { max-width: 100%; }
 
 /* How it fits together */
 .stack-diagram { display: grid; gap: 14px; }
-.tier { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+.tier { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 14px; }
 .node { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
 .node h3 { font-size: 18px; }
 .node p { margin: 0; color: var(--muted); font-size: 15px; }
